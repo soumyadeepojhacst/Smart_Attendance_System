@@ -519,7 +519,7 @@ def take_attendance(request):
 
     # Clean up temp face crops
     if os.path.exists(temp_dir):
-        shutil.rmtree(temp_dir)
+        shutil.rmtree(temp_dir, ignore_errors=True)
 
     return redirect('attendance_summary')
 
