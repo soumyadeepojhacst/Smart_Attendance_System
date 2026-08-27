@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Recaptured Photo - Smart Attendance System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .confirmation-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .confirmation-header {
+            margin-bottom: 25px;
+        }
+
+        .confirmation-icon {
+            font-size: 3.5rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .confirmation-header h2 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .confirmation-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .student-preview {
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .student-image {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 15px;
+            border: 3px solid #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .student-image:hover {
+            transform: scale(1.02);
+        }
+
+        .student-info {
+            background: linear-gradient(135deg, #f8f9ff, #f0f2ff);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: left;
+            border-left: 4px solid #667eea;
+        }
+
+        .student-info h4 {
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-save:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-retake {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+            color: #212529;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+        }
+
+        .btn-retake:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-cancel {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+        }
+
+        .quality-check {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+            border-left: 4px solid #667eea;
+        }
+
+        .quality-check h4 {
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .quality-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .quality-list li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .quality-list li:last-child {
+            border-bottom: none;
+        }
+
+        .quality-list .valid {
+            color: #28a745;
+        }
+
+        .quality-list .invalid {
+            color: #dc3545;
+        }
+
+        .quality-list i {
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        .quality-issues {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .quality-issues h5 {
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .quality-issues ul {
+            color: #856404;
+            font-size: 0.9rem;
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .quality-issues li {
+            padding: 3px 0;
+        }
+
+        .quality-warning {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8d7da;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .quality-success {
+            margin-top: 15px;
+            padding: 15px;
+            background: #d4edda;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .quality-warning p, .quality-success p {
+            margin: 0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quality-warning p {
+            color: #721c24;
+        }
+
+        .quality-success p {
+            color: #155724;
+        }
+
+        .form-hidden {
+            display: none;
+        }
+
+        .recapture-suggestion {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px dashed #ffc107;
+        }
+
+        .recapture-suggestion p {
+            color: #856404;
+            margin: 0;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .recapture-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ffc107;
+            color: #212529;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-card">
+        <div class="confirmation-header">
+            <div class="confirmation-icon">
+                <i class="fas fa-camera-retro"></i>
+            </div>
+            <h2>Confirm Recaptured Photo</h2>
+            <p>Review the updated student photo before saving</p>
+        </div>
+
+        <div class="student-preview">
+            {% if temp_image_url %}
+                <img src="{{ temp_image_url }}" alt="Recaptured Student Photo" class="student-image">
+            {% else %}
+                <div style="background: #f8d7da; color: #721c24; padding: 30px; border-radius: 10px; text-align: center; border: 2px dashed #dc3545;">
+                    <i class="fas fa-exclamation-triangle fa-2x" style="margin-bottom: 15px;"></i>
+                    <h3 style="color: #721c24; margin-bottom: 10px;">Image Load Error</h3>
+                    <p style="color: #721c24;">The recaptured photo could not be loaded. Please retake the photo.</p>
+                </div>
+            {% endif %}
+            
+            <!-- Automated Photo Quality Check -->
+            <div class="quality-check">
+                <h4><i class="fas fa-clipboard-check"></i> Automated Photo Quality Check</h4>
+                <ul class="quality-list">
+                    <li class="{% if quality_report.face_detected %}valid{% else %}invalid{% endif %}">
+                        <i class="fas fa-{% if quality_report.face_detected %}check-circle{% else %}times-circle{% endif %}"></i> 
+                        Face detected {% if quality_report.face_detected %}({{ quality_report.face_confidence|floatformat:2 }} confidence){% endif %}
+                    </li>
+                    <li class="{% if quality_report.face_clear %}valid{% else %}invalid{% endif %}">
+                        <i class="fas fa-{% if quality_report.face_clear %}check-circle{% else %}times-circle{% endif %}"></i> 
+                        Face clearly visible
+                    </li>
+                    <li class="{% if quality_report.lighting_good %}valid{% else %}invalid{% endif %}">
+                        <i class="fas fa-{% if quality_report.lighting_good %}check-circle{% else %}times-circle{% endif %}"></i> 
+                        Good lighting conditions ({{ quality_report.brightness_score|floatformat:0 }})
+                    </li>
+                    <li class="{% if quality_report.front_facing %}valid{% else %}invalid{% endif %}">
+                        <i class="fas fa-{% if quality_report.front_facing %}check-circle{% else %}times-circle{% endif %}"></i> 
+                        Front-facing position
+                    </li>
+                </ul>
+                
+                {% if quality_report.issues %}
+                <div class="quality-issues">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Quality Issues Detected:</h5>
+                    <ul>
+                        {% for issue in quality_report.issues %}
+                        <li>{{ issue }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                
+                {% if not quality_report.passed %}
+                <div class="quality-warning">
+                    <p>
+                        <i class="fas fa-exclamation-circle"></i> 
+                        <strong>Warning:</strong> Photo quality may affect recognition accuracy. Consider retaking.
+                    </p>
+                </div>
+                <div class="recapture-suggestion">
+                    <p><i class="fas fa-lightbulb"></i> Tip: Try better lighting and ensure face is clearly visible</p>
+                </div>
+                {% else %}
+                <div class="quality-success">
+                    <p>
+                        <i class="fas fa-check-circle"></i> 
+                        <strong>Excellent!</strong> Photo meets quality standards for face recognition.
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="student-info">
+                <h4><i class="fas fa-user-graduate"></i> Student Information</h4>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Name</span>
+                        <span class="info-value">{{ student.name }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Roll No</span>
+                        <span class="info-value">{{ student.roll_no }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Department</span>
+                        <span class="info-value">{{ student.department }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Year/Semester</span>
+                        <span class="info-value">Year {{ student.year }} - Sem {{ student.semester }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email</span>
+                        <span class="info-value">{{ student.email }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Phone</span>
+                        <span class="info-value">{{ student.phone }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <!-- Save Form -->
+            <form method="POST" action="{% url 'save_recaptured_face' student.id %}" class="form-hidden" id="saveForm">
+                {% csrf_token %}
+                <input type="hidden" name="temp_image" value="{{ temp_image_path }}">
+            </form>
+            <button type="submit" form="saveForm" class="btn btn-save">
+                <i class="fas fa-save"></i> Save New Photo
+            </button>
+
+            <!-- Retake Button -->
+            <a href="{% url 'recapture_face' student.id %}" class="btn btn-retake">
+                <i class="fas fa-redo"></i> Retake Photo
+            </a>
+
+            <!-- Cancel -->
+            <a href="{% url 'student_list' %}" class="btn btn-cancel">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+        </div>
+
+        <div style="margin-top: 25px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+            <p style="color: #666; font-size: 0.9rem; margin: 0;">
+                <i class="fas fa-lightbulb"></i> 
+                <strong>Important:</strong> This will replace the existing student photo. The updated photo will be used for all future face recognition attendance.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mousedown', function() {
+                    this.style.transform = 'translateY(-1px)';
+                });
+                button.addEventListener('mouseup', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Add loading state for save button
+            const saveForm = document.getElementById('saveForm');
+            const saveButton = document.querySelector('.btn-save');
+            
+            if (saveForm && saveButton) {
+                saveForm.addEventListener('submit', function() {
+                    saveButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+                    saveButton.disabled = true;
+                    
+                    // Also disable other buttons during save
+                    document.querySelectorAll('.btn').forEach(btn => {
+                        if (btn !== saveButton) {
+                            btn.disabled = true;
+                            btn.style.opacity = '0.6';
+                        }
+                    });
+                });
+            }
+
+            // Add image load error handling
+            const studentImage = document.querySelector('.student-image');
+            if (studentImage) {
+                studentImage.addEventListener('error', function() {
+                    this.style.display = 'none';
+                    const container = this.parentElement;
+                    const errorHTML = `
+                        <div style="background: #f8d7da; color: #721c24; padding: 30px; border-radius: 10px; text-align: center; border: 2px dashed #dc3545;">
+                            <i class="fas fa-exclamation-triangle fa-2x" style="margin-bottom: 15px;"></i>
+                            <h3 style="color: #721c24; margin-bottom: 10px;">Image Load Error</h3>
+                            <p style="color: #721c24;">The photo could not be loaded. Please retake the photo.</p>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('afterbegin', errorHTML);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

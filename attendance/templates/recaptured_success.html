@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recapture Successful</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+      text-align: center;
+      padding: 50px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      display: inline-block;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      max-width: 420px;
+    }
+
+    h2 {
+      color: #198754;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #444;
+      font-size: 17px;
+      margin-bottom: 25px;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin: 20px 0;
+      border: 3px solid #198754;
+      box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3);
+    }
+
+    a {
+      background-color: #0d6efd;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+
+    a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>✅ Face Recaptured Successfully!</h2>
+    <p>Updated photo for <strong>{{ student.name }}</strong> has been saved.</p>
+    {% if student.photo %}
+      <img src="{{ student.photo.url }}" alt="Updated Photo">
+    {% endif %}
+    <a href="{% url 'student_list' %}">Back to Student List</a>
+  </div>
+</body>
+</html>

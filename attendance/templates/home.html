@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .login-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .login-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .login-card {
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+        }
+
+        .login-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .login-card h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .login-card p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-student {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, #dc3545, #fd7e14);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .features {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .features h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .features li i {
+            color: #28a745;
+        }
+
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if user.is_authenticated %}
+        <div class="user-info">
+            <i class="fas fa-user"></i>
+            <span>Welcome, {{ user.username }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </div>
+        {% endif %}
+
+        <div class="header">
+            <h1><i class="fas fa-graduation-cap"></i> Smart Attendance System</h1>
+            <p>Efficient face recognition-based attendance management</p>
+        </div>
+
+        <div class="login-sections">
+            <!-- Student Login Section -->
+            <div class="login-card">
+                <div class="login-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h2>Student Portal</h2>
+                <p>Access your personal attendance records and profile information</p>
+                
+                {% if not user.is_authenticated %}
+                <a href="{% url 'student_login' %}" class="btn btn-student">
+                    <i class="fas fa-sign-in-alt"></i> Student Login
+                </a>
+                {% else %}
+                <a href="{% url 'student_dashboard' %}" class="btn btn-student">
+                    <i class="fas fa-tachometer-alt"></i> Student Dashboard
+                </a>
+                {% endif %}
+
+                <div class="features">
+                    <h4>Student Features:</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> View personal attendance</li>
+                        <li><i class="fas fa-check"></i> Check profile details</li>
+                        <li><i class="fas fa-check"></i> View attendance history</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Admin Login Section -->
+            <div class="login-card">
+                <div class="login-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h2>Admin Portal</h2>
+                <p>Manage students, take attendance, and oversee system operations</p>
+                
+                {% if not user.is_authenticated %}
+                <a href="{% url 'admin_login' %}" class="btn btn-admin">
+                    <i class="fas fa-sign-in-alt"></i> Admin Login
+                </a>
+                {% else %}
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-admin">
+                    <i class="fas fa-cogs"></i> Admin Dashboard
+                </a>
+                {% endif %}
+
+                <div class="features">
+                    <h4>Admin Features:</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Manage student records</li>
+                        <li><i class="fas fa-check"></i> Take attendance</li>
+                        <li><i class="fas fa-check"></i> Update student information</li>
+                        <li><i class="fas fa-check"></i> View all attendance records</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

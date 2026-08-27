@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Attendance</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; }
+        .warning { color: #dc3545; font-weight: bold; margin: 20px 0; }
+        button { padding: 10px 20px; margin: 10px; border: none; border-radius: 5px; cursor: pointer; }
+        .confirm { background: #dc3545; color: white; }
+        .cancel { background: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+    <h2>Clear Today's Attendance</h2>
+    <div class="warning">⚠️ This will delete all attendance records for today!</div>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="confirm">Confirm Clear</button>
+        <a href="{% url 'home' %}"><button type="button" class="cancel">Cancel</button></a>
+    </form>
+</body>
+</html>

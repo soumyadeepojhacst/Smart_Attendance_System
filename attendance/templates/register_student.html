@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student - Smart Attendance System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .registration-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .card-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .guidelines-box {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .guidelines-box h3 {
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .guidelines-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .guidelines-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .do-section, .avoid-section {
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .do-section {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        .avoid-section {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .do-section h4, .avoid-section h4 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .do-section h4 {
+            color: #28a745;
+        }
+
+        .avoid-section h4 {
+            color: #dc3545;
+        }
+
+        .do-section ul, .avoid-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .do-section li, .avoid-section li {
+            padding: 8px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .guidelines-note {
+            margin-top: 15px;
+            padding: 12px 15px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            font-size: 14px;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .registration-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .registration-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .required::after {
+            content: " *";
+            color: #dc3545;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-info {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc3545;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-icon {
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Admin Dashboard
+        </a>
+
+        <div class="registration-card">
+            <div class="card-header">
+                <h1><i class="fas fa-user-plus"></i> Register Student</h1>
+                <p>Add new students to the attendance system</p>
+            </div>
+
+            <div class="card-body">
+
+                <div class="guidelines-box">
+                    <h3><i class="fas fa-graduation-cap"></i> Registration Guidelines for Best Accuracy</h3>
+                    <div class="guidelines-content">
+                        <div class="do-section">
+                            <h4><i class="fas fa-check-circle"></i> DO THIS:</h4>
+                            <ul>
+                                <li><i class="fas fa-check form-icon"></i> Register with your <strong>daily appearance</strong></li>
+                                <li><i class="fas fa-check form-icon"></i> Ensure good front lighting</li>
+                                <li><i class="fas fa-check form-icon"></i> Look directly at the camera</li>
+                                <li><i class="fas fa-check form-icon"></i> Maintain a neutral expression</li>
+                            </ul>
+                        </div>
+                        <div class="avoid-section">
+                            <h4><i class="fas fa-times-circle"></i> AVOID THIS:</h4>
+                            <ul>
+                                <li><i class="fas fa-times form-icon"></i> <strong>Major beard changes</strong> after registration</li>
+                                <li><i class="fas fa-times form-icon"></i> Adding/removing glasses regularly</li>
+                                <li><i class="fas fa-times form-icon"></i> Significantly different hairstyles</li>
+                                <li><i class="fas fa-times form-icon"></i> Poor lighting conditions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="guidelines-note">
+                        <i class="fas fa-info-circle"></i>
+                        <span>For major appearance changes, contact admin for re-registration</span>
+                    </div>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="registration-form">
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-id-card form-icon"></i> Roll No:</label>
+                            <input type="text" name="roll_no" required placeholder="Enter roll number">
+                            <div class="input-info"><i class="fas fa-info-circle"></i> Must be unique</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-user form-icon"></i> Name:</label>
+                            <input type="text" name="name" required placeholder="Enter full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-envelope form-icon"></i> Email:</label>
+                            <input type="email" name="email" required placeholder="Enter email address">
+                            <div class="input-info"><i class="fas fa-info-circle"></i> Must be unique</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-building form-icon"></i> Department:</label>
+                            <input type="text" name="department" required placeholder="Enter department">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-calendar-alt form-icon"></i> Year:</label>
+                            <input type="number" name="year" required min="1" max="6" placeholder="Enter year">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-book form-icon"></i> Semester:</label>
+                            <input type="number" name="semester" required min="1" max="12" placeholder="Enter semester">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-phone form-icon"></i> Phone:</label>
+                            <input type="text" name="phone" required placeholder="Enter phone number">
+                            <div class="input-info"><i class="fas fa-info-circle"></i> Must be unique</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn full-width">
+                        <i class="fas fa-camera"></i> Register & Capture Face
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

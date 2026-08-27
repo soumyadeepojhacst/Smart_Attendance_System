@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Student</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; padding: 40px; }
+        form {
+            background: white; padding: 30px; width: 400px;
+            margin: auto; border-radius: 10px; box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        label { display: block; margin-top: 10px; }
+        input {
+            width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px;
+        }
+        button {
+            margin-top: 15px; background: #28a745; color: white;
+            border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer;
+        }
+        a { display: block; text-align: center; margin-top: 10px; color: #007BFF; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <form method="POST">
+        {% csrf_token %}
+        <h2>Update Student Details</h2>
+        <label>Name</label>
+        <input type="text" name="name" value="{{ student.name }}" required>
+
+        <label>Department</label>
+        <input type="text" name="department" value="{{ student.department }}" required>
+
+        <label>Year</label>
+        <input type="text" name="year" value="{{ student.year }}" required>
+
+        <label>Semester</label>
+        <input type="text" name="semester" value="{{ student.semester }}" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ student.phone }}" required>
+        
+        <label>Email</label>
+        <input type="email" name="email" value="{{ student.email }}" required>
+
+        <button type="submit">Update</button>
+        <a href="{% url 'student_list' %}">Cancel</a>
+    </form>
+</body>
+</html>
